@@ -1,0 +1,61 @@
+<div class="assets-container">
+  <h1 class="page-title">Assets</h1>
+  <p class="page-subtitle">List of assets, search, filter, pagination</p>
+
+  <div class="filters" *ngIf="!loading">
+    <input
+      type="text"
+      class="input"
+      placeholder="Search by name or owner..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+    <select class="input" [(ngModel)]="statusFilter" (change)="onStatusChange()">
+      <option value="all">All Status</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading assets...</div>
+
+  <div *ngIf="!loading && filteredAssets.length === 0" class="no-results">
+    <p>No assets found matching your criteria.</p>
+  </div>
+
+  <div *ngIf="!loading && filteredAssets.length > 0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Owner</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let asset of paginatedAssets">
+          <td>{{ asset.id }}</td>
+          <td>{{ asset.name }}</td>
+          <td>
+            <span class="badge" [ngClass]="asset.status === 'active' ? 'badge-active' : 'badge-inactive'">
+              {{ asset.status }}
+            </span>
+          </td>
+          <td>{{ asset.owner }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="viewDetails(asset.id)">View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Previous</button>
+      <span class="page-info">Page {{ currentPage }} of {{ totalPages }}</span>
+      <button class="btn" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+  </div>
+</div>
+

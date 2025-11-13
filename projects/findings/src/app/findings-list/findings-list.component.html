@@ -1,0 +1,50 @@
+<div class="findings-container">
+  <h1 class="page-title">Findings</h1>
+  <p class="page-subtitle">Findings list filtered by severity</p>
+
+  <div class="filters" *ngIf="!loading">
+    <select class="input" [(ngModel)]="severityFilter" (change)="onSeverityChange()">
+      <option value="all">All Severities</option>
+      <option value="critical">Critical</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading findings...</div>
+
+  <div *ngIf="!loading && filteredFindings.length === 0" class="no-results">
+    <p>No findings found matching your criteria.</p>
+  </div>
+
+  <div *ngIf="!loading && filteredFindings.length > 0" class="findings-list">
+    <div *ngFor="let finding of filteredFindings" class="finding-card">
+      <div class="finding-header">
+        <div class="finding-title-section">
+          <h3 class="finding-title">{{ finding.title }}</h3>
+          <span class="badge" [ngClass]="getSeverityClass(finding.severity)">
+            {{ finding.severity }}
+          </span>
+        </div>
+        <div class="finding-meta">
+          <span class="meta-item">ID: {{ finding.id }}</span>
+          <span class="meta-item">Asset ID: {{ finding.assetId }}</span>
+        </div>
+      </div>
+      <div class="finding-footer">
+        <span class="status-badge" [ngClass]="finding.status === 'open' ? 'status-open' : 'status-resolved'">
+          {{ finding.status }}
+        </span>
+        <button
+          *ngIf="finding.status === 'open'"
+          class="btn btn-primary"
+          (click)="updateStatus(finding.id, 'resolved')"
+        >
+          Mark as Resolved
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

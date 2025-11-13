@@ -1,0 +1,17 @@
+<div class="app-container">
+  <header class="header">
+    <div class="header-content">
+      <h1 class="logo">Security Dashboard</h1>
+      <nav class="nav">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+        <a routerLink="/assets" routerLinkActive="active" class="nav-link">Assets</a>
+        <a routerLink="/findings" routerLinkActive="active" class="nav-link">Findings</a>
+        <a routerLink="/users" routerLinkActive="active" class="nav-link">Users</a>
+        <a routerLink="/settings" routerLinkActive="active" class="nav-link">Settings</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

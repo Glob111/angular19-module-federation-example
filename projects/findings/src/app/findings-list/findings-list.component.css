@@ -1,0 +1,116 @@
+.findings-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 32px;
+  color: #666;
+}
+
+.filters {
+  margin-bottom: 24px;
+}
+
+.filters .input {
+  max-width: 300px;
+}
+
+.loading, .no-results {
+  padding: 40px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.findings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.finding-card {
+  padding: 24px;
+  border: var(--border-width) solid var(--primary);
+  background: var(--secondary);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.finding-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.finding-header {
+  margin-bottom: 16px;
+}
+
+.finding-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.finding-title {
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+  flex: 1;
+}
+
+.finding-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.finding-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.status-badge {
+  padding: 8px 16px;
+  border: 2px solid var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-open {
+  background: var(--accent);
+  color: var(--secondary);
+}
+
+.status-resolved {
+  background: #90ee90;
+  color: var(--primary);
+}
+

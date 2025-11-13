@@ -1,0 +1,39 @@
+<div class="asset-details-container">
+  <button class="btn" (click)="goBack()">← Back to Assets</button>
+
+  <div *ngIf="loading" class="loading">Loading asset details...</div>
+
+  <div *ngIf="!loading && asset" class="asset-details">
+    <div class="asset-header">
+      <h1 class="page-title">{{ asset.name }}</h1>
+      <div class="asset-meta">
+        <span class="badge" [ngClass]="asset.status === 'active' ? 'badge-active' : 'badge-inactive'">
+          {{ asset.status }}
+        </span>
+        <span class="meta-item">Owner: {{ asset.owner }}</span>
+        <span class="meta-item">ID: {{ asset.id }}</span>
+      </div>
+    </div>
+
+    <div class="vulnerabilities-section">
+      <h2 class="section-title">Vulnerabilities</h2>
+      <div *ngIf="asset.vulnerabilities && asset.vulnerabilities.length > 0; else noVulnerabilities">
+        <div *ngFor="let vuln of asset.vulnerabilities" class="vulnerability-card">
+          <div class="vuln-header">
+            <span class="badge" [ngClass]="getSeverityClass(vuln.severity)">
+              {{ vuln.severity }}
+            </span>
+            <span class="vuln-id">ID: {{ vuln.id }}</span>
+          </div>
+          <p class="vuln-description">{{ vuln.description }}</p>
+        </div>
+      </div>
+      <ng-template #noVulnerabilities>
+        <div class="no-vulnerabilities">
+          <p>No vulnerabilities found for this asset.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+

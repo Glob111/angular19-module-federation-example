@@ -1,0 +1,33 @@
+<div class="dashboard-container">
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-subtitle">Overview with metrics and navigation</p>
+
+  <div *ngIf="loading" class="loading">Loading metrics...</div>
+
+  <div class="metrics-grid" *ngIf="!loading">
+    <a *ngFor="let metric of metrics" [href]="metric.link" class="metric-card" [style.background]="metric.color">
+      <div class="metric-value">{{ metric.value }}</div>
+      <div class="metric-label">{{ metric.label }}</div>
+    </a>
+  </div>
+
+  <div class="navigation-cards" *ngIf="!loading">
+    <a href="/assets" class="nav-card">
+      <h2>Assets</h2>
+      <p>View and manage all assets</p>
+    </a>
+    <a href="/findings" class="nav-card">
+      <h2>Findings</h2>
+      <p>Review security findings</p>
+    </a>
+    <a href="/users" class="nav-card">
+      <h2>Users</h2>
+      <p>Manage user accounts</p>
+    </a>
+    <a href="/settings" class="nav-card">
+      <h2>Settings</h2>
+      <p>Configure application</p>
+    </a>
+  </div>
+</div>
+

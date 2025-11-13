@@ -1,0 +1,48 @@
+<div class="settings-container">
+  <h1 class="page-title">Settings</h1>
+  <p class="page-subtitle">Dummy page for modular routing</p>
+
+  <div class="settings-list">
+    <div *ngFor="let setting of settings" class="setting-item card">
+      <label class="setting-label">{{ setting.label }}</label>
+      
+      <div *ngIf="setting.type === 'text'" class="setting-control">
+        <input
+          type="text"
+          class="input"
+          [value]="setting.value"
+          (input)="updateSetting(setting, $any($event.target).value)"
+        />
+      </div>
+
+      <div *ngIf="setting.type === 'boolean'" class="setting-control">
+        <label class="toggle-label">
+          <input
+            type="checkbox"
+            [checked]="setting.value"
+            (change)="updateSetting(setting, $any($event.target).checked)"
+          />
+          <span class="toggle-text">{{ setting.value ? 'Enabled' : 'Disabled' }}</span>
+        </label>
+      </div>
+
+      <div *ngIf="setting.type === 'select'" class="setting-control">
+        <select
+          class="input"
+          [value]="setting.value"
+          (change)="updateSetting(setting, $any($event.target).value)"
+        >
+          <option *ngFor="let option of setting.options" [value]="option">
+            {{ option }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary">Save Settings</button>
+    <button class="btn">Reset to Defaults</button>
+  </div>
+</div>
+

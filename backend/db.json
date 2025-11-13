@@ -1,0 +1,106 @@
+{
+  "assets": [
+    {
+      "id": "1",
+      "name": "Server",
+      "status": "active",
+      "owner": "DevOps",
+      "vulnerabilities": [
+        {
+          "id": "v1",
+          "severity": "high",
+          "description": "Outdated package"
+        },
+        {
+          "id": "v2",
+          "severity": "medium",
+          "description": "Missing security patch"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Database",
+      "status": "active",
+      "owner": "Database Team",
+      "vulnerabilities": [
+        {
+          "id": "v3",
+          "severity": "critical",
+          "description": "SQL injection vulnerability"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Web App",
+      "status": "inactive",
+      "owner": "Frontend Team",
+      "vulnerabilities": []
+    },
+    {
+      "id": "4",
+      "name": "API Gateway",
+      "status": "active",
+      "owner": "Backend Team",
+      "vulnerabilities": [
+        {
+          "id": "v4",
+          "severity": "low",
+          "description": "Minor configuration issue"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "assetId": "1",
+      "severity": "critical",
+      "title": "Apache RCE",
+      "status": "open"
+    },
+    {
+      "id": "f2",
+      "assetId": "2",
+      "severity": "high",
+      "title": "Database Access Issue",
+      "status": "open"
+    },
+    {
+      "id": "f3",
+      "assetId": "1",
+      "severity": "medium",
+      "title": "SSL Certificate Expiring",
+      "status": "resolved"
+    },
+    {
+      "id": "f4",
+      "assetId": "3",
+      "severity": "low",
+      "title": "Deprecated Library",
+      "status": "open"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "name": "Alice",
+      "role": "Admin",
+      "lastLogin": "2025-01-27T10:00:00Z"
+    },
+    {
+      "id": "u2",
+      "name": "Bob",
+      "role": "User",
+      "lastLogin": "2025-01-26T15:30:00Z"
+    },
+    {
+      "id": "u3",
+      "name": "Charlie",
+      "role": "Viewer",
+      "lastLogin": "2025-01-25T09:15:00Z"
+    }
+  ]
+}
+

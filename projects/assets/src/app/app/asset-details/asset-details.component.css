@@ -1,0 +1,97 @@
+.asset-details-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.loading {
+  padding: 40px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.asset-header {
+  margin-bottom: 32px;
+}
+
+.asset-meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.vulnerabilities-section {
+  margin-top: 32px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.vulnerability-card {
+  padding: 24px;
+  border: var(--border-width) solid var(--primary);
+  background: var(--secondary);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.vulnerability-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.vuln-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.vuln-id {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vuln-description {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.no-vulnerabilities {
+  padding: 40px;
+  text-align: center;
+  border: var(--border-width) solid var(--primary);
+  background: var(--secondary);
+  box-shadow: var(--shadow);
+}
+
+.no-vulnerabilities p {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
